@@ -1,0 +1,15 @@
+{
+  "role": "request",
+  "oldName": "v1",
+  "newName": "v2",
+  "old": {
+    "type": "object",
+    "properties": { "currency": { "type": "string", "enum": ["USD", "EUR", "JPY"] } },
+    "required": ["currency"]
+  },
+  "new": {
+    "type": "object",
+    "properties": { "currency": { "type": "string", "enum": ["USD", "EUR"] } },
+    "required": ["currency"]
+  }
+}

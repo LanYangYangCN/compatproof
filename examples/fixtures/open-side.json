@@ -1,0 +1,7 @@
+{
+  "role": "request",
+  "oldName": "v1",
+  "newName": "v2",
+  "old": true,
+  "new": { "type": "string" }
+}

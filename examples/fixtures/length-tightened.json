@@ -1,0 +1,13 @@
+{
+  "role": "request",
+  "oldName": "v1",
+  "newName": "v2",
+  "old": {
+    "type": "object",
+    "properties": { "note": { "type": "string", "minLength": 1, "maxLength": 64 } }
+  },
+  "new": {
+    "type": "object",
+    "properties": { "note": { "type": "string", "minLength": 1, "maxLength": 8 } }
+  }
+}

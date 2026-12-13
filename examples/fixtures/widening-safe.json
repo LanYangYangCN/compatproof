@@ -1,0 +1,13 @@
+{
+  "role": "request",
+  "oldName": "v1",
+  "newName": "v2",
+  "old": {
+    "type": "object",
+    "properties": { "status": { "type": "string", "enum": ["open", "closed"] } }
+  },
+  "new": {
+    "type": "object",
+    "properties": { "status": { "type": "string", "enum": ["open", "closed", "archived"] } }
+  }
+}

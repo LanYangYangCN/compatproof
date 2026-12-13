@@ -1,0 +1,18 @@
+{
+  "role": "request",
+  "oldName": "v1",
+  "newName": "v2",
+  "old": {
+    "$ref": "#/$defs/Node",
+    "$defs": {
+      "Node": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "children": { "type": "array", "items": { "$ref": "#/$defs/Node" } }
+        }
+      }
+    }
+  },
+  "new": { "type": "object" }
+}

@@ -1,0 +1,13 @@
+{
+  "role": "request",
+  "oldName": "v1",
+  "newName": "v2",
+  "old": {
+    "type": "object",
+    "properties": { "amount": { "type": ["string", "number"] } }
+  },
+  "new": {
+    "type": "object",
+    "properties": { "amount": { "type": "string" } }
+  }
+}

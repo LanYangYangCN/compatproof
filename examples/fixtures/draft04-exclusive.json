@@ -1,0 +1,7 @@
+{
+  "role": "request",
+  "oldName": "v1",
+  "newName": "v2",
+  "old": { "type": "number", "minimum": 0, "exclusiveMinimum": true },
+  "new": { "type": "number", "minimum": 0 }
+}

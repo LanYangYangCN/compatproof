@@ -1,0 +1,15 @@
+{
+  "role": "response",
+  "oldName": "v1",
+  "newName": "v2",
+  "old": {
+    "type": "object",
+    "properties": { "id": { "type": "string" } },
+    "additionalProperties": false
+  },
+  "new": {
+    "type": "object",
+    "properties": { "id": { "type": "string" }, "debug": { "type": "string" } },
+    "additionalProperties": false
+  }
+}

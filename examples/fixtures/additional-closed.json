@@ -1,0 +1,14 @@
+{
+  "role": "request",
+  "oldName": "v1",
+  "newName": "v2",
+  "old": {
+    "type": "object",
+    "properties": { "id": { "type": "string" } }
+  },
+  "new": {
+    "type": "object",
+    "properties": { "id": { "type": "string" } },
+    "additionalProperties": false
+  }
+}

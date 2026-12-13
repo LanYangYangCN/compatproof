@@ -1,0 +1,15 @@
+{
+  "role": "request",
+  "oldName": "v1",
+  "newName": "v2",
+  "old": {
+    "type": "object",
+    "properties": { "country": { "type": "string" } },
+    "required": ["country"]
+  },
+  "new": {
+    "type": "object",
+    "properties": { "country": { "type": "string", "pattern": "^[A-Z]{3}$" } },
+    "required": ["country"]
+  }
+}

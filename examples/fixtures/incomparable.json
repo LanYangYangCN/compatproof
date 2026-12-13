@@ -1,0 +1,15 @@
+{
+  "role": "request",
+  "oldName": "v1",
+  "newName": "v2",
+  "old": {
+    "type": "object",
+    "properties": { "userId": { "type": "string" } },
+    "required": ["userId"]
+  },
+  "new": {
+    "type": "object",
+    "properties": { "accountId": { "type": "string" } },
+    "required": ["accountId"]
+  }
+}

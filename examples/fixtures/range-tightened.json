@@ -1,0 +1,13 @@
+{
+  "role": "request",
+  "oldName": "v1",
+  "newName": "v2",
+  "old": {
+    "type": "object",
+    "properties": { "percent": { "type": "integer", "minimum": 0, "maximum": 100 } }
+  },
+  "new": {
+    "type": "object",
+    "properties": { "percent": { "type": "integer", "minimum": 0, "maximum": 50 } }
+  }
+}

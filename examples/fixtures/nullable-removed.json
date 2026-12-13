@@ -1,0 +1,13 @@
+{
+  "role": "request",
+  "oldName": "v1",
+  "newName": "v2",
+  "old": {
+    "type": "object",
+    "properties": { "nickname": { "type": ["string", "null"] } }
+  },
+  "new": {
+    "type": "object",
+    "properties": { "nickname": { "type": "string" } }
+  }
+}

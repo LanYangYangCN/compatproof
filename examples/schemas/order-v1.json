@@ -1,0 +1,12 @@
+{
+  "$id": "https://example.com/order-v1.json",
+  "type": "object",
+  "properties": {
+    "orderId": { "type": "string", "minLength": 8, "maxLength": 32 },
+    "amount": { "type": "number", "minimum": 0 },
+    "currency": { "type": "string", "enum": ["USD", "EUR", "JPY"] },
+    "channel": { "type": "string", "enum": ["web", "app"] },
+    "note": { "type": "string", "maxLength": 200 }
+  },
+  "required": ["orderId", "amount", "currency"]
+}
