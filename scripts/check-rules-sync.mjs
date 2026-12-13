@@ -94,20 +94,29 @@ check('08 mutation 见证只在变异测试里触发，且在 src/ 有发射点'
   return `${m.map((x) => `${x.code}(${x.name})`).join('、')}`;
 });
 
-check('09 公共 API 面齐全（index.mjs 导出的名字都真的存在）', () => {
+check('09 公共 API 面齐全（名单与模块导出双向对齐）', () => {
+  // 这份名单是「契约声明」，模块是实现。只做 wanted ⊆ api 是单向的：
+  // 模块后来多导出了名字，名单不动，脚本照样全绿，而屏幕上那个数字会停在旧值
+  // —— 铁律 20「数出来要问权威来源」和铁律 90「对账脚本口径错会伪装成被检查的东西错」。
+  // 所以必须双向：缺的报缺失，多的报「名单过期」。
   const wanted = [
-    'VERSION', 'normalize', 'blankNode', 'isSatisfiable', 'collect', 'appliesTo', 'jsonTypeOf', 'deepEqual', 'SchemaError',
+    'VERSION', 'ANNOTATIONS', 'TYPES', 'CLASSES', 'VERDICTS', 'DECIDED', 'VALIDATE_ONLY',
+    'EXIT', 'SEVERITIES',
+    'normalize', 'blankNode', 'isSatisfiable', 'collect', 'appliesTo', 'jsonTypeOf', 'deepEqual', 'SchemaError',
     'validate', 'accepts', 'strictlyAccepts',
     'contains', 'implies', 'conjunction', 'effTypes', 'typeSubset', 'propsOf', 'requiredOf',
     'propose', 'sweep', 'poolFor', 'sampleFor', 'violateFor', 'verifyWitness', 'bestWitness',
-    'compare', 'VERDICTS', 'CLASSES', 'EXIT',
-    'RULES', 'SEVERITIES', 'rule', 'finding',
+    'compare', 'RULES', 'rule', 'finding',
     'renderText', 'renderJson',
     'run', 'main', 'loadPair', 'pairFromDocument', 'UsageError',
   ];
   const missing = wanted.filter((k) => api[k] === undefined);
   must(missing.length === 0, `导出缺失：${missing.join(' ')}`);
-  return `${wanted.length} 个名字全部可导入`;
+  const actual = Object.keys(api);
+  const unlisted = actual.filter((k) => !wanted.includes(k));
+  must(unlisted.length === 0, `模块导出了名单里没有的名字（名单过期）：${unlisted.join(' ')}`);
+  must(actual.length === wanted.length, `名单 ${wanted.length} 个，模块实际 ${actual.length} 个`);
+  return `${wanted.length} 个名字双向对齐（模块实际导出 ${actual.length} 个）`;
 });
 
 check('10 规则表与 CLI rules 输出条数一致', () => {

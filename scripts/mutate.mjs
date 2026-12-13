@@ -176,15 +176,27 @@ if (process.argv.includes('--list')) {
 }
 
 // ① 基线必须全绿。基线不绿，后面每个变异都会「红」，全都会被算成抓住。
-process.stdout.write('基线检查（npm test）… ');
-const base = spawnSync(process.execPath, ['--test', 'test/schema.test.mjs', 'test/eval.test.mjs', 'test/contain.test.mjs', 'test/witness.test.mjs', 'test/verdict.test.mjs', 'test/cli.test.mjs', 'test/rules.test.mjs'], { cwd: ROOT, encoding: 'utf8', env: cleanEnv() });
+//
+// 这里**故意不跑** test/docs.test.mjs：它验的是「README 的示例输出与真实输出逐字节一致」，
+// 而变异期间 src/ 正被改写，输出必然不一致 —— 那 5 条用例在变异窗口里结构性必红，
+// 跑进来只会把基线卡死，抓不到任何东西。它不是被跳过，是被别的门负责：
+// check:readme 在**源码干净**时验它，mutate 在**源码被改**时只验行为。
+// 所以下面的数字是 7 个文件的和，不是 `npm test` 的和 —— 文案必须写清楚是哪一个，
+// 否则屏幕上会「109」配「npm test」，那是两个不同的数（铁律 25 / 62）。
+const BASELINE_FILES = [
+  'test/schema.test.mjs', 'test/eval.test.mjs', 'test/contain.test.mjs',
+  'test/witness.test.mjs', 'test/verdict.test.mjs', 'test/cli.test.mjs', 'test/rules.test.mjs',
+];
+process.stdout.write(`基线检查（${BASELINE_FILES.length} 个行为测试文件，不含 docs.test.mjs）… `);
+const base = spawnSync(process.execPath, ['--test', ...BASELINE_FILES], { cwd: ROOT, encoding: 'utf8', env: cleanEnv() });
 if (base.status !== 0) {
   process.stdout.write('不绿\n');
   process.stdout.write(`${base.stdout}\n${base.stderr}\n`);
   process.exit(1);
 }
 const passLine = /# pass (\d+)/.exec(base.stdout);
-process.stdout.write(`绿（${passLine ? passLine[1] : '?'} 条用例）\n\n`);
+process.stdout.write(`绿（${passLine ? passLine[1] : '?'} 条用例）\n`);
+process.stdout.write('（docs.test.mjs 的 README 逐字节对账由 `npm run check:readme` 负责，见上方注释）\n\n');
 
 let caught = 0;
 const survived = [];
